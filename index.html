@@ -1,0 +1,1307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff2cf">
+
+<title>Gummadi Web — Search the web!</title>
+
+<link rel="icon" type="image/jpeg"
+href="https://static.vecteezy.com/system/resources/previews/012/748/389/non_2x/letter-g-orange-illustration-vector.jpg">
+
+<style>
+:root {
+    --ink:#28213b;
+    --orange:#ff743d;
+    --pink:#ff70ad;
+    --yellow:#ffd85c;
+    --purple:#8064df;
+    --cream:#fff8e9;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    font-family:"Trebuchet MS",Arial,sans-serif;
+
+    background:
+        radial-gradient(circle at 8% 12%,#ffd8e8 0 8%,transparent 8.2%),
+        radial-gradient(circle at 92% 18%,#d9d0ff 0 7%,transparent 7.2%),
+        linear-gradient(135deg,#fff4d5,#ffe9d9 48%,#f4eaff);
+}
+
+/* HEADER */
+
+.topbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px clamp(18px,5vw,64px);
+}
+
+.brand-small {
+    font-weight:900;
+    letter-spacing:1.5px;
+    font-size:14px;
+}
+
+.top-tag {
+    background:#fff;
+    border:2px solid var(--ink);
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:12px;
+    font-weight:800;
+    box-shadow:3px 3px 0 var(--ink);
+}
+
+/* MAIN */
+
+main {
+    width:min(980px,92vw);
+    margin:clamp(38px,8vh,82px) auto 60px;
+}
+
+.hero {
+    text-align:center;
+}
+
+.sparkle {
+    color:var(--orange);
+    font-size:24px;
+    letter-spacing:14px;
+    font-weight:900;
+}
+
+/* TITLE */
+
+h1 {
+    margin:8px 0 0;
+    font-size:clamp(48px,10vw,90px);
+    line-height:.95;
+    letter-spacing:-5px;
+    font-weight:1000;
+    color:var(--orange);
+
+    text-shadow:
+        3px 3px 0 var(--yellow),
+        6px 6px 0 var(--ink);
+}
+
+.subtitle {
+    margin:24px 0 28px;
+    font-size:clamp(15px,2vw,19px);
+    font-weight:700;
+}
+
+/* SEARCH */
+
+.search-wrap {
+    display:flex;
+    gap:9px;
+    padding:9px;
+    background:white;
+    border:3px solid var(--ink);
+    border-radius:19px;
+    box-shadow:7px 7px 0 var(--ink);
+    max-width:780px;
+    margin:0 auto;
+}
+
+#query {
+    flex:1;
+    min-width:0;
+    border:0;
+    outline:0;
+    padding:13px 14px;
+    font:600 17px "Trebuchet MS",Arial;
+    color:var(--ink);
+    background:transparent;
+}
+
+#query::placeholder {
+    color:#958da4;
+}
+
+#searchBtn {
+    border:2px solid var(--ink);
+    border-radius:12px;
+    padding:0 23px;
+    background:var(--yellow);
+    color:var(--ink);
+    font-weight:900;
+    font-size:15px;
+    cursor:pointer;
+    box-shadow:3px 3px 0 var(--ink);
+}
+
+#searchBtn:disabled {
+    opacity:.65;
+    cursor:wait;
+}
+
+/* TABS */
+
+.tabs {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin:30px auto 0;
+}
+
+.tab {
+    border:2px solid var(--ink);
+    border-radius:999px;
+    padding:10px 18px;
+    background:#fff;
+    color:var(--ink);
+    font-size:13px;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:3px 3px 0 var(--ink);
+}
+
+.tab[aria-selected="true"] {
+    background:var(--purple);
+    color:white;
+    transform:translateY(-2px);
+}
+
+.tab[data-tab="images"][aria-selected="true"] {
+    background:var(--pink);
+    color:var(--ink);
+}
+
+.tab[data-tab="videos"][aria-selected="true"] {
+    background:#a8d9ff;
+    color:var(--ink);
+}
+
+.tab[data-tab="history"][aria-selected="true"] {
+    background:#b9e7a8;
+    color:var(--ink);
+}
+
+
+/* QUICK SEARCH */
+
+.chips {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin:22px 0 0;
+}
+
+.chip {
+    border:2px solid var(--ink);
+    border-radius:999px;
+    padding:8px 13px;
+    background:#fff;
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:2px 2px 0 var(--ink);
+}
+
+.chip:nth-child(2) {
+    background:#ffd8e8;
+}
+
+.chip:nth-child(3) {
+    background:#dcd4ff;
+}
+
+.chip:nth-child(4) {
+    background:#d8f4d6;
+}
+
+/* RESULTS */
+
+#status {
+    text-align:center;
+    min-height:28px;
+    margin:34px 0 10px;
+    font-weight:800;
+}
+
+#results {
+    display:grid;
+    gap:14px;
+    margin-top:20px;
+}
+
+.result {
+    background:rgba(255,255,255,.94);
+    border:2px solid var(--ink);
+    border-radius:15px;
+    padding:18px 20px;
+    box-shadow:4px 4px 0 rgba(40,33,59,.85);
+}
+
+.result a {
+    color:#6046c5;
+    font-size:19px;
+    font-weight:900;
+    text-decoration:none;
+}
+
+.result a:hover {
+    text-decoration:underline;
+}
+
+.url {
+    margin:7px 0;
+    color:#43834b;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+
+.snippet {
+    margin:0;
+    line-height:1.55;
+    color:#504a5d;
+    font-size:14px;
+}
+
+/* IMAGE SEARCH — Gummadi's own image-discovery layout */
+body.image-mode main {
+    width:min(1480px,96vw);
+    margin:24px auto 50px;
+}
+
+body.image-mode .hero {
+    text-align:left;
+}
+
+body.image-mode .sparkle,
+body.image-mode .subtitle {
+    display:none;
+}
+
+body.image-mode h1 {
+    font-size:34px;
+    line-height:1;
+    letter-spacing:-1.5px;
+    text-shadow:none;
+    margin:0 0 18px;
+}
+
+body.image-mode .search-wrap {
+    max-width:760px;
+    margin:0;
+    border:1px solid #dad5e2;
+    border-radius:999px;
+    box-shadow:0 2px 9px rgba(40,33,59,.10);
+    padding:5px 7px 5px 16px;
+}
+
+body.image-mode #query {font-size:16px;}
+body.image-mode #searchBtn {
+    border:0;
+    border-radius:999px;
+    box-shadow:none;
+    padding:12px 20px;
+    background:var(--orange);
+    color:white;
+}
+
+body.image-mode .tabs {
+    justify-content:flex-start;
+    margin:18px 0 0;
+    border-bottom:1px solid #ded9e5;
+    gap:24px;
+}
+
+body.image-mode .tab {
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    background:transparent;
+    padding:12px 3px 13px;
+    color:#625c6d;
+    font-size:13px;
+}
+
+body.image-mode .tab[aria-selected="true"] {
+    color:var(--orange);
+    background:transparent;
+    transform:none;
+    box-shadow:inset 0 -3px var(--orange);
+}
+
+body.image-mode .tab[data-tab="images"][aria-selected="true"] {
+    color:var(--orange);
+}
+
+body.image-mode .chips {
+    justify-content:flex-start;
+    margin:16px 0 0;
+}
+
+body.image-mode .chip {
+    border:1px solid #e0dce6;
+    border-radius:9px;
+    box-shadow:none;
+    background:#f7f5fa;
+    padding:8px 13px;
+}
+
+body.image-mode #status {
+    text-align:left;
+    margin:18px 0 12px;
+    min-height:18px;
+    color:#6f6879;
+    font-size:12px;
+}
+
+body.image-mode #results {display:block; margin-top:0;}
+
+.image-grid {
+    columns:5 190px;
+    column-gap:13px;
+}
+
+.image-card {
+    display:inline-block;
+    width:100%;
+    overflow:hidden;
+    padding:0;
+    margin:0 0 15px;
+    break-inside:avoid;
+    border:0;
+    border-radius:11px;
+    background:transparent;
+    box-shadow:none;
+    cursor:pointer;
+    text-align:left;
+}
+
+.image-card:hover .image-thumb {filter:brightness(.94);}
+.image-thumb-wrap {position:relative; overflow:hidden; border-radius:10px; background:#eeeaf3;}
+.image-thumb {
+    display:block;
+    width:100%;
+    height:auto;
+    min-height:110px;
+    max-height:360px;
+    object-fit:cover;
+    transition:filter .15s ease;
+}
+.image-info {padding:7px 2px 3px;}
+.image-info strong {
+    display:block;
+    color:#302b3a;
+    font-size:13px;
+    line-height:1.35;
+    font-weight:650;
+}
+.image-info span {display:block; margin-top:4px; color:#777080; font-size:11px;}
+.image-fallback {
+    display:grid;
+    place-items:center;
+    min-height:150px;
+    padding:12px;
+    background:#eee7f7;
+    color:#71687f;
+    font-size:12px;
+    text-align:center;
+    border-radius:10px;
+}
+
+/* Full image preview */
+.image-preview-backdrop {
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:rgba(24,21,31,.68);
+}
+.image-preview-backdrop.open {display:flex;}
+.image-preview {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 310px;
+    width:min(1120px,96vw);
+    max-height:90vh;
+    overflow:hidden;
+    border-radius:17px;
+    background:#fff;
+    box-shadow:0 18px 70px rgba(0,0,0,.3);
+}
+.image-preview-stage {
+    display:grid;
+    place-items:center;
+    min-width:0;
+    min-height:300px;
+    padding:22px;
+    background:#f1eff4;
+}
+.image-preview-stage img {display:block; max-width:100%; max-height:78vh; object-fit:contain;}
+.image-preview-details {position:relative; padding:24px 20px; overflow:auto; color:var(--ink);}
+.image-preview-close {
+    position:absolute; top:12px; right:12px;
+    width:34px; height:34px; border:0; border-radius:50%;
+    background:#f1eff4; font-size:20px; cursor:pointer;
+}
+.image-preview-details h2 {margin:28px 0 10px; font-size:18px; line-height:1.35;}
+.image-preview-details p {color:#71687f; font-size:12px; line-height:1.5; overflow-wrap:anywhere;}
+.image-source-button {
+    display:inline-flex; align-items:center; justify-content:center;
+    margin-top:14px; padding:11px 17px; border-radius:999px;
+    background:var(--orange); color:white; text-decoration:none; font-weight:800; font-size:13px;
+}
+.image-preview-nav {display:flex; gap:8px; margin-top:18px;}
+.image-preview-nav button {border:1px solid #ddd7e5; border-radius:9px; background:white; padding:8px 12px; cursor:pointer;}
+@media(max-width:760px) {
+    body.image-mode main {width:94vw; margin-top:20px;}
+    body.image-mode h1 {font-size:27px;}
+    .image-grid {columns:2 140px; column-gap:9px;}
+    .image-card {margin-bottom:10px;}
+    .image-preview-backdrop {padding:10px;}
+    .image-preview {grid-template-columns:1fr; max-height:94vh; overflow:auto;}
+    .image-preview-stage {min-height:210px; padding:12px;}
+    .image-preview-stage img {max-height:48vh;}
+    .image-preview-details {padding:12px 17px 20px;}
+    .image-preview-details h2 {margin-top:28px;}
+}
+
+/* VIDEOS */
+
+.video-card {
+    display:grid;
+    grid-template-columns:minmax(120px,220px) 1fr;
+    gap:15px;
+    align-items:center;
+}
+
+.video-card img {
+    width:100%;
+    aspect-ratio:16/9;
+    object-fit:cover;
+    border:2px solid var(--ink);
+    border-radius:9px;
+    background:#eee7f7;
+}
+
+.video-card a {
+    font-size:17px;
+}
+
+/* SEARCH HISTORY */
+
+.history-list {
+    display:grid;
+    gap:10px;
+}
+
+.history-item {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    width:100%;
+    border:2px solid var(--ink);
+    border-radius:13px;
+    padding:13px 16px;
+    background:#fff;
+    color:var(--ink);
+    box-shadow:3px 3px 0 var(--ink);
+    cursor:pointer;
+    text-align:left;
+    font:700 14px "Trebuchet MS",Arial,sans-serif;
+}
+
+.history-item:hover {
+    transform:translateY(-2px);
+}
+
+.history-meta {
+    display:block;
+    margin-top:4px;
+    color:#71687f;
+    font-size:11px;
+    font-weight:600;
+}
+
+.history-actions {
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:12px;
+}
+
+.history-clear {
+    border:2px solid var(--ink);
+    border-radius:999px;
+    padding:7px 12px;
+    background:#ffd8e8;
+    color:var(--ink);
+    font-weight:800;
+    cursor:pointer;
+}
+
+.image-fallback {
+    display:grid;
+    place-items:center;
+    min-height:130px;
+    padding:12px;
+    background:#eee7f7;
+    color:#71687f;
+    font-size:12px;
+    text-align:center;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align:center;
+    margin:60px 0 20px;
+    color:#71687f;
+    font-size:12px;
+    font-weight:700;
+}
+
+.footer strong {
+    color:var(--ink);
+}
+
+/* MOBILE INTERFACE */
+
+@media(max-width:600px) {
+
+    body {
+        min-height:100vh;
+    }
+
+    .topbar {
+        padding:12px 15px;
+    }
+
+    .brand-small {
+        font-size:12px;
+        letter-spacing:1px;
+    }
+
+    .top-tag {
+        font-size:9px;
+        padding:6px 9px;
+    }
+
+    main {
+        width:calc(100% - 28px);
+        margin:30px auto 35px;
+    }
+
+    .sparkle {
+        font-size:16px;
+        letter-spacing:8px;
+    }
+
+    h1 {
+        font-size:55px;
+        letter-spacing:-3px;
+
+        text-shadow:
+            2px 2px 0 var(--yellow),
+            4px 4px 0 var(--ink);
+    }
+
+    .subtitle {
+        font-size:13px;
+        margin:15px 0 20px;
+    }
+
+    .search-wrap {
+        padding:6px;
+        gap:5px;
+        border-width:2px;
+        border-radius:13px;
+        box-shadow:4px 4px 0 var(--ink);
+    }
+
+    #query {
+        font-size:14px;
+        padding:10px 7px;
+    }
+
+    #searchBtn {
+        padding:0 12px;
+        font-size:12px;
+    }
+
+    .tabs {
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:7px;
+        margin-top:22px;
+    }
+
+    .tab {
+        padding:9px 3px;
+        font-size:10px;
+        border-width:1.5px;
+        box-shadow:2px 2px 0 var(--ink);
+    }
+
+    .chips {
+        gap:7px;
+        margin-top:16px;
+    }
+
+    .chip {
+        font-size:10px;
+        padding:7px 10px;
+    }
+
+    #status {
+        font-size:12px;
+        margin-top:25px;
+    }
+
+    .result {
+        padding:13px;
+        border-radius:12px;
+    }
+
+    .result a {
+        font-size:15px;
+    }
+
+    .snippet {
+        font-size:12px;
+    }
+
+    .image-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:9px;
+    }
+
+    .image-info {
+        padding:9px;
+    }
+
+    .image-info a {
+        font-size:12px;
+    }
+
+    .video-card {
+        grid-template-columns:110px 1fr;
+        gap:10px;
+    }
+
+    .video-card a {
+        font-size:13px;
+    }
+
+    .footer {
+        font-size:10px;
+        margin:35px 0 15px;
+    }
+}
+
+@media(max-width:360px) {
+
+    .top-tag {
+        display:none;
+    }
+
+    .video-card {
+        grid-template-columns:1fr;
+    }
+}
+
+/* Video result layout */
+.video-results-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+.video-card { display:flex; flex-direction:column; overflow:hidden; padding:0; }
+.video-thumb-wrap { position:relative; width:100%; aspect-ratio:16/9; background:#f2e5ff; display:grid; place-items:center; overflow:hidden; color:#713a9c; font-weight:800; }
+.video-thumb-wrap img { width:100%; height:100%; object-fit:cover; }
+.video-thumb-wrap.thumbnail-unavailable { min-height:150px; }
+.video-info { padding:14px; }
+.video-title { display:block; font-weight:800; line-height:1.35; }
+.video-metadata { margin:7px 0; color:#765b82; font-size:12px; }
+.video-watch-link { display:inline-block; margin-top:10px; font-weight:700; }
+
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand-small">GUMMADI WEB</div>
+    <div class="top-tag">A LITTLE INTERNET MAGIC ✦</div>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="sparkle">✦　✧　✦</div>
+
+    <h1>GUMMADI<br>WEB</h1>
+
+    <p class="subtitle">
+        Big internet. Little search box. Let's explore!
+    </p>
+
+    <form class="search-wrap" id="searchForm">
+
+        <input
+            id="query"
+            type="search"
+            placeholder="What are you looking for?"
+            autocomplete="off"
+            required
+        >
+
+        <button id="searchBtn" type="submit">
+            SEARCH ↗
+        </button>
+
+    </form>
+
+    <nav class="tabs" aria-label="Search categories">
+
+        <button class="tab" data-tab="web" aria-selected="true">
+            WEB
+        </button>
+
+        <button class="tab" data-tab="images" aria-selected="false">
+            IMAGES
+        </button>
+
+        <button class="tab" data-tab="videos" aria-selected="false">
+            VIDEOS
+        </button>
+
+        <button class="tab" data-tab="history" aria-selected="false">
+            HISTORY
+        </button>
+
+    </nav>
+
+    <div class="chips">
+
+        <button class="chip" data-query="interesting facts about space">
+            Space facts
+        </button>
+
+        <button class="chip" data-query="fun things to learn">
+            Learn something
+        </button>
+
+        <button class="chip" data-query="latest technology news">
+            Technology
+        </button>
+
+        <button class="chip" data-query="beautiful places in the world">
+            Explore places
+        </button>
+
+    </div>
+
+</section>
+
+<div id="status" role="status" aria-live="polite"></div>
+
+<section id="results" aria-label="Search results"></section>
+
+<div class="footer">
+    Made with curiosity by <strong>IC Productions</strong> · Gummadi Web 1.0
+</div>
+
+</main>
+
+<script>
+
+const form = document.getElementById("searchForm");
+const input = document.getElementById("query");
+const statusBox = document.getElementById("status");
+const resultsBox = document.getElementById("results");
+const searchBtn = document.getElementById("searchBtn");
+
+const tabs = [...document.querySelectorAll(".tab")];
+
+let activeTab = "web";
+
+/* SEARCH HISTORY */
+
+const HISTORY_KEY = "gummadi-search-history-v1";
+const MAX_HISTORY = 30;
+
+function readHistory() {
+    try {
+        const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+        return Array.isArray(value) ? value : [];
+    } catch {
+        return [];
+    }
+}
+
+let searchHistory = readHistory();
+
+function saveHistory(query, type) {
+    const entry = { query, type, time: Date.now() };
+    searchHistory = [
+        entry,
+        ...searchHistory.filter(item =>
+            !(item.query.toLowerCase() === query.toLowerCase() && item.type === type)
+        )
+    ].slice(0, MAX_HISTORY);
+
+    try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(searchHistory));
+    } catch {
+        // Search still works if browser storage is unavailable.
+    }
+}
+
+/* URL VALIDATION */
+
+function safeUrl(value) {
+
+    try {
+
+        const url = new URL(value);
+
+        return ["http:", "https:"].includes(url.protocol)
+            ? url.href
+            : null;
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+
+/* LINK CREATION */
+
+function makeLink(url, title) {
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = title || url;
+
+    return link;
+
+}
+
+/* WEB RESULTS */
+
+function showWebResults(items) {
+
+    resultsBox.replaceChildren();
+
+    for (const item of items) {
+
+        const url = safeUrl(item.url);
+
+        if (!url) continue;
+
+        const card = document.createElement("article");
+
+        card.className = "result";
+
+        const link = makeLink(url, item.title || url);
+
+        const address = document.createElement("div");
+
+        address.className = "url";
+        address.textContent = url;
+
+        const snippet = document.createElement("p");
+
+        snippet.className = "snippet";
+        snippet.textContent = item.description || "Open this page to learn more.";
+
+        card.append(link, address, snippet);
+
+        resultsBox.append(card);
+
+    }
+
+}
+
+/* IMAGE RESULTS */
+
+let imageResults = [];
+let activeImageIndex = -1;
+
+function ensureImagePreview() {
+    let backdrop = document.getElementById("imagePreviewBackdrop");
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement("div");
+    backdrop.id = "imagePreviewBackdrop";
+    backdrop.className = "image-preview-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "Image preview");
+    backdrop.innerHTML = `
+        <div class="image-preview">
+            <div class="image-preview-stage"><img id="previewImage" alt=""></div>
+            <aside class="image-preview-details">
+                <button class="image-preview-close" id="previewClose" aria-label="Close preview">×</button>
+                <h2 id="previewTitle"></h2>
+                <p id="previewSource"></p>
+                <a id="previewSourceLink" class="image-source-button" target="_blank" rel="noopener noreferrer">Visit page</a>
+                <div class="image-preview-nav">
+                    <button id="previewPrevious" type="button">← Previous</button>
+                    <button id="previewNext" type="button">Next →</button>
+                </div>
+            </aside>
+        </div>`;
+    document.body.append(backdrop);
+
+    backdrop.addEventListener("click", event => {
+        if (event.target === backdrop) closeImagePreview();
+    });
+    backdrop.querySelector("#previewClose").addEventListener("click", closeImagePreview);
+    backdrop.querySelector("#previewPrevious").addEventListener("click", () => showImagePreview(activeImageIndex - 1));
+    backdrop.querySelector("#previewNext").addEventListener("click", () => showImagePreview(activeImageIndex + 1));
+    return backdrop;
+}
+
+function showImagePreview(index) {
+    if (!imageResults.length) return;
+    activeImageIndex = (index + imageResults.length) % imageResults.length;
+    const item = imageResults[activeImageIndex];
+    const backdrop = ensureImagePreview();
+    const image = backdrop.querySelector("#previewImage");
+    image.src = item.image;
+    image.alt = item.title || "Image search result";
+    backdrop.querySelector("#previewTitle").textContent = item.title || "Image result";
+    backdrop.querySelector("#previewSource").textContent = item.source || "Image source";
+    const sourceLink = backdrop.querySelector("#previewSourceLink");
+    sourceLink.href = item.url || item.image;
+    backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeImagePreview() {
+    const backdrop = document.getElementById("imagePreviewBackdrop");
+    if (backdrop) backdrop.classList.remove("open");
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", event => {
+    const backdrop = document.getElementById("imagePreviewBackdrop");
+    if (!backdrop?.classList.contains("open")) return;
+    if (event.key === "Escape") closeImagePreview();
+    if (event.key === "ArrowRight") showImagePreview(activeImageIndex + 1);
+    if (event.key === "ArrowLeft") showImagePreview(activeImageIndex - 1);
+});
+
+function showImageResults(items) {
+    resultsBox.replaceChildren();
+    imageResults = items.filter(item => safeUrl(item.image));
+
+    if (!imageResults.length) {
+        statusBox.textContent = "No image previews were returned. Try a more specific search.";
+        return;
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "image-grid";
+
+    imageResults.forEach((item, index) => {
+        const imageUrl = safeUrl(item.image);
+        const pageUrl = safeUrl(item.url) || imageUrl;
+        const card = document.createElement("article");
+        card.className = "image-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `Preview ${item.title || "image"}`);
+
+        const wrap = document.createElement("div");
+        wrap.className = "image-thumb-wrap";
+        const img = document.createElement("img");
+        img.className = "image-thumb";
+        img.src = imageUrl;
+        img.alt = item.title || "Image search result";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", () => {
+            const fallback = document.createElement("div");
+            fallback.className = "image-fallback";
+            fallback.textContent = "Preview unavailable from this image host";
+            img.replaceWith(fallback);
+        }, { once: true });
+        wrap.append(img);
+
+        const info = document.createElement("div");
+        info.className = "image-info";
+        const title = document.createElement("strong");
+        title.textContent = item.title || "Image result";
+        const source = document.createElement("span");
+        source.textContent = item.source || new URL(pageUrl).hostname;
+        info.append(title, source);
+        card.append(wrap, info);
+
+        card.addEventListener("click", () => showImagePreview(index));
+        card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                showImagePreview(index);
+            }
+        });
+        grid.append(card);
+    });
+
+    resultsBox.append(grid);
+}
+
+/* VIDEO RESULTS */
+
+function showVideoResults(items) {
+    resultsBox.replaceChildren();
+
+    if (!items.length) {
+        statusBox.textContent = "No videos found. Try a different or more specific search.";
+        return;
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "video-results-grid";
+
+    for (const item of items) {
+        const url = safeUrl(item.url);
+        if (!url) continue;
+
+        const card = document.createElement("article");
+        card.className = "result video-card";
+
+        const thumbUrl = safeUrl(item.image);
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "video-thumb-wrap";
+        if (thumbUrl) {
+            const img = document.createElement("img");
+            img.src = thumbUrl;
+            img.alt = item.title || "Video thumbnail";
+            img.loading = "lazy";
+            img.decoding = "async";
+            img.addEventListener("error", () => thumbWrap.classList.add("thumbnail-unavailable"), { once: true });
+            thumbWrap.append(img);
+        } else {
+            thumbWrap.classList.add("thumbnail-unavailable");
+            thumbWrap.textContent = "VIDEO";
+        }
+
+        const info = document.createElement("div");
+        info.className = "video-info";
+        const title = makeLink(url, item.title || "Watch video");
+        title.className = "video-title";
+        const metadata = document.createElement("p");
+        metadata.className = "video-metadata";
+        metadata.textContent = [item.publisher, item.duration, item.published].filter(Boolean).join(" · ");
+        const description = document.createElement("p");
+        description.className = "snippet";
+        description.textContent = item.description || "Open the original website to watch this video.";
+        const watch = makeLink(url, "Watch video ↗");
+        watch.className = "video-watch-link";
+        info.append(title);
+        if (metadata.textContent) info.append(metadata);
+        if (description.textContent) info.append(description);
+        info.append(watch);
+        card.append(thumbWrap, info);
+        grid.append(card);
+    }
+
+    if (!grid.children.length) {
+        statusBox.textContent = "The video provider returned results without usable watch links.";
+        return;
+    }
+    resultsBox.append(grid);
+}
+
+/* HISTORY VIEW */
+
+function showHistory() {
+    resultsBox.replaceChildren();
+
+    const actions = document.createElement("div");
+    actions.className = "history-actions";
+    const clearButton = document.createElement("button");
+    clearButton.className = "history-clear";
+    clearButton.type = "button";
+    clearButton.textContent = "Clear history";
+    clearButton.addEventListener("click", () => {
+        searchHistory = [];
+        try { localStorage.removeItem(HISTORY_KEY); } catch {}
+        showHistory();
+    });
+    actions.append(clearButton);
+    resultsBox.append(actions);
+
+    if (!searchHistory.length) {
+        statusBox.textContent = "Your searches will appear here on this device.";
+        clearButton.disabled = true;
+        return;
+    }
+
+    const list = document.createElement("div");
+    list.className = "history-list";
+
+    for (const item of searchHistory) {
+        const button = document.createElement("button");
+        button.className = "history-item";
+        button.type = "button";
+
+        const textWrap = document.createElement("span");
+        textWrap.textContent = item.query;
+        const meta = document.createElement("span");
+        meta.className = "history-meta";
+        meta.textContent = `${String(item.type || "web").toUpperCase()} · ${new Date(item.time || Date.now()).toLocaleString()}`;
+        textWrap.append(meta);
+
+        const arrow = document.createElement("span");
+        arrow.textContent = "↗";
+        button.append(textWrap, arrow);
+        button.addEventListener("click", () => {
+            input.value = item.query;
+            activeTab = item.type === "images" || item.type === "videos" ? item.type : "web";
+            updateTabs();
+            search(item.query, activeTab);
+        });
+        list.append(button);
+    }
+
+    resultsBox.append(list);
+    statusBox.textContent = `Your ${searchHistory.length} most recent searches are saved on this device.`;
+}
+
+/* TAB CONTROL */
+
+function updateTabs() {
+    document.body.classList.toggle("image-mode", activeTab === "images");
+
+    tabs.forEach(tab => {
+
+        tab.setAttribute(
+            "aria-selected",
+            String(tab.dataset.tab === activeTab)
+        );
+
+    });
+
+}
+
+/* SEARCH ENGINE */
+
+async function search(query, requestedTab = activeTab) {
+    const cleanQuery = query.trim();
+    if (!cleanQuery) return;
+
+    activeTab = requestedTab === "history" ? "web" : requestedTab;
+    document.title = activeTab === "images" ? `${cleanQuery} - Gummadi Images` : "Gummadi Web — Search the web!";
+    input.value = cleanQuery;
+    updateTabs();
+    resultsBox.replaceChildren();
+    statusBox.textContent = `Searching ${activeTab === "web" ? "the web" : activeTab}…`;
+    searchBtn.disabled = true;
+    searchBtn.textContent = "WAIT…";
+
+    try {
+        const response = await fetch(
+            `/api/search?q=${encodeURIComponent(cleanQuery)}&type=${encodeURIComponent(activeTab)}`
+        );
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "Search failed.");
+
+        const items = Array.isArray(data.results) ? data.results : [];
+        if (activeTab === "images") showImageResults(items);
+        else if (activeTab === "videos") showVideoResults(items);
+        else showWebResults(items);
+
+        if (items.length) {
+            saveHistory(cleanQuery, activeTab);
+            statusBox.textContent = `Found ${items.length} ${activeTab} results for “${cleanQuery}”`;
+        } else {
+            statusBox.textContent = "No results found. Try another search.";
+        }
+    } catch (error) {
+        statusBox.textContent = error.message || "Something went wrong. Please try again.";
+    } finally {
+        searchBtn.disabled = false;
+        searchBtn.textContent = "SEARCH ↗";
+    }
+}
+
+/* SEARCH FORM */
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (activeTab === "history") activeTab = "web";
+    updateTabs();
+    search(input.value, activeTab);
+});
+
+/* TAB EVENTS */
+
+tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        activeTab = tab.dataset.tab;
+        updateTabs();
+
+        if (activeTab === "history") {
+            document.title = "Search History - Gummadi Web";
+            showHistory();
+        } else if (input.value.trim()) {
+            search(input.value, activeTab);
+        } else {
+            document.title = activeTab === "images" ? "Gummadi Images" : "Gummadi Web — Search the web!";
+            resultsBox.replaceChildren();
+            statusBox.textContent = activeTab === "images"
+                ? "Search for something to discover pictures."
+                : activeTab === "videos"
+                    ? "Search for something to discover videos."
+                    : "Enter a search above to explore the web.";
+        }
+    });
+});
+
+/* QUICK SEARCHES */
+
+document.querySelectorAll(".chip").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        activeTab = "web";
+
+        updateTabs();
+
+        search(button.dataset.query);
+
+    });
+
+});
+
+/* INITIAL PAGE */
+
+activeTab = "web";
+
+updateTabs();
+
+resultsBox.replaceChildren();
+
+statusBox.textContent =
+    "Ready when you are. Search the web or choose a tab!";
+
+</script>
+
+</body>
+</html>
